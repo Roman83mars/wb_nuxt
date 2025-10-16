@@ -7,7 +7,14 @@ export interface Query {
 
 const getFilteredProducts = (products: Product[], query: Query) => {
     if (query.field && query.name) {
-        return products.filter(product => product[query.field] === query.name)
+        return products.filter(product => {
+            const key = product[query.field];
+            if (typeof key === 'string') {
+                return key.toLowerCase() === query.name.toLowerCase();
+            } else {
+                return product[query.field] === query.name;
+            }
+        })
     } else {
         return products
     }
